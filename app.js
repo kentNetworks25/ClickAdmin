@@ -3,8 +3,8 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 /* =====================================================================
    CONFIG
    ===================================================================== */
-const SUPABASE_URL = 'TODO_https://YOUR-PROJECT.supabase.co';
-const SUPABASE_ANON_KEY = 'TODO_YOUR_ANON_PUBLIC_KEY'; // anon key ONLY. Never the service_role key.
+const SUPABASE_URL = 'https://vsghtkggffevhsepfggq.supabase.co';
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZzZ2h0a2dnZmZldmhzZXBmZ2dxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MzgzOTQsImV4cCI6MjExMTExNDM5NH0.EjgdAY0zDm_Y-AJaXuW7oHeZcWNJOPZHyhSsH9VF9Zs"; // anon key ONLY. Never the service_role key.
 
 // TODO: change table / column names here if yours differ.
 const T = {
