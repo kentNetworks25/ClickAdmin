@@ -9,10 +9,11 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 // TODO: change table / column names here if yours differ.
 const T = {
   ads: {
-    table: 'ads', id: 'id', title: 'title', description: 'description',
+    table: 'blogs', id: 'id', title: 'title', description: 'description',
     image: 'image_url', user: 'user_id', payment: 'payment_reference',
     status: 'status', reason: 'rejection_reason', created: 'created_at',
     pending: 'pending', approved: 'approved', rejected: 'rejected',
+    tier: 'tier', amount: 'amount_ugx', days: 'duration_days', proofPath: 'payment_proof_path',
   },
   profiles: {
     table: 'profiles', id: 'id', name: 'full_name', username: 'username',
@@ -184,7 +185,10 @@ function adCard(a, people) {
       <p>${esc(a[A.description])}</p>
       <div class="meta">
         <span>By ${who(people[a[A.user]], a[A.user])}</span>
+        <span>${a[A.tier] === 'standard' ? 'Standard (admin)' : 'General'}${a[A.days] ? ` · ${esc(a[A.days])} day(s)` : ''}</span>
+        ${a[A.amount] ? `<span>Paid: ${Number(a[A.amount]).toLocaleString()} UGX</span>` : ''}
         ${a[A.payment] ? `<span>Payment ref: ${esc(a[A.payment])}</span>` : ''}
+        ${a[A.proofPath] ? `<button class="btn" data-action="ad-proof" data-id="${esc(a[A.proofPath])}">View proof</button>` : ''}
         <span>${fmtDate(a[A.created])}</span>
       </div>
       ${st === A.rejected && a[A.reason] ? `<p class="muted">Reason: ${esc(a[A.reason])}</p>` : ''}
@@ -321,6 +325,16 @@ async function handleAction(action, id) {
       if (reason === null) return; // cancelled
       await setAdStatus(id, A.rejected, reason.trim());
       break;
+    }
+    case 'ad-proof': {
+      const w = window.open('', '_blank');
+      const { data, error } = await sb.storage.from('payment-proofs').createSignedUrl(id, 300);
+      if (error) {
+        w?.close();
+        throw error;
+      }
+      if (w) w.location.href = data.signedUrl;
+      return;
     }
     case 'user-verify':
       await toggleUserFlag(id, 'verified');
