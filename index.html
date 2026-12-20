@@ -9,7 +9,6 @@
 </head>
 <body>
 
-<!-- Login -->
 <section id="login-view" hidden>
   <form id="login-form" class="login-card">
     <h1>Click Admin</h1>
@@ -21,67 +20,55 @@
   </form>
 </section>
 
-<!-- Workspace -->
-<div id="app-view" hidden>
-  <header class="topbar">
-    <strong class="brand">Click Admin</strong>
-    <span id="admin-email" class="muted"></span>
-    <span class="spacer"></span>
-    <button id="refresh-btn" class="btn" type="button">Refresh</button>
-    <button id="signout-btn" class="btn" type="button">Sign out</button>
-  </header>
+<div id="app-view" class="shell" hidden>
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-mark">CT</span><div><strong>Click</strong><small>Admin</small></div></div>
+    <nav id="nav">
+      <button class="nav-item active" data-view="dashboard">▦ Dashboard</button>
+      <button class="nav-item" data-view="inbox">✉ Click Team Inbox <span class="pill" id="inbox-count" hidden></span></button>
+      <button class="nav-item" data-view="create-blog">✎ Create Blog</button>
+      <button class="nav-item" data-view="post-blog">▤ Post Blog</button>
+      <button class="nav-item" data-view="users">☺ Users</button>
+      <button class="nav-item" data-view="groups">☻ Groups</button>
+      <button class="nav-item" data-view="reports">⚑ Reports</button>
+      <button class="nav-item" data-view="admins">⛨ Admins and Roles</button>
+      <button class="nav-item" data-view="settings">⚙ Settings</button>
+    </nav>
+    <button id="signout-btn" class="nav-item logout" type="button">⇦ Log out</button>
+  </aside>
 
-  <main>
+  <div class="content">
+    <header class="page-header">
+      <div>
+        <h1 id="page-title">Web Dashboard</h1>
+        <p id="page-sub" class="muted"></p>
+      </div>
+      <div class="header-right">
+        <button id="refresh-btn" class="btn" type="button">Refresh</button>
+        <span id="admin-email" class="muted"></span>
+      </div>
+    </header>
+
     <div id="banner" class="banner" role="alert" hidden></div>
 
-    <section class="kpis">
-      <div class="kpi"><span id="kpi-pending">–</span><small>Pending ads</small></div>
-      <div class="kpi"><span id="kpi-approved">–</span><small>Approved ads</small></div>
-      <div class="kpi"><span id="kpi-users">–</span><small>Total users</small></div>
-      <div class="kpi"><span id="kpi-reports">–</span><small>Open reports</small></div>
-    </section>
-
-    <nav class="tabs">
-      <button class="tab active" data-tab="ads" type="button">Ad moderation</button>
-      <button class="tab" data-tab="users" type="button">Users</button>
-      <button class="tab" data-tab="reports" type="button">Reports</button>
-    </nav>
-
-    <section id="panel-ads" class="panel">
-      <div class="toolbar">
-        <label>Status
-          <select id="ads-filter">
-            <option value="pending">Pending</option>
-            <option value="approved">Approved</option>
-            <option value="rejected">Rejected</option>
-            <option value="all">All</option>
-          </select>
-        </label>
+    <section id="view-dashboard" class="view">
+      <div class="kpis">
+        <div class="kpi"><small>Total Users</small><span id="kpi-total">–</span><em id="kpi-total-delta" class="delta"></em></div>
+        <div class="kpi"><small>Daily Active Users</small><span id="kpi-dau">–</span></div>
+        <div class="kpi"><small>Monthly Active Users</small><span id="kpi-mau">–</span></div>
+        <div class="kpi wide">
+          <small>Database Total <strong id="db-total"></strong></small>
+          <div class="db-row"><span>Used <strong id="db-used">–</strong></span><span>Remaining <strong id="db-left">–</strong></span></div>
+          <div class="bar"><div id="db-bar"></div></div>
+          <small id="db-pct"></small>
+        </div>
       </div>
-      <div id="ads-list" class="list"></div>
     </section>
 
-    <section id="panel-users" class="panel" hidden>
-      <div class="toolbar">
-        <input id="users-search" type="search" placeholder="Search name or username…">
-      </div>
-      <div id="users-list" class="list"></div>
+    <section id="view-placeholder" class="view" hidden>
+      <p class="empty">Coming in the next step.</p>
     </section>
-
-    <section id="panel-reports" class="panel" hidden>
-      <div class="toolbar">
-        <label>Status
-          <select id="reports-filter">
-            <option value="open">Open</option>
-            <option value="resolved">Resolved</option>
-            <option value="dismissed">Dismissed</option>
-            <option value="all">All</option>
-          </select>
-        </label>
-      </div>
-      <div id="reports-list" class="list"></div>
-    </section>
-  </main>
+  </div>
 </div>
 
 <script type="module" src="app.js"></script>
