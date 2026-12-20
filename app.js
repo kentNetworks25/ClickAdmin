@@ -2,7 +2,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 /* CONFIG */
 const SUPABASE_URL = 'https://vsghtkggffevhsepfggq.supabase.co';
-const SUPABASE_ANON_KEY = 'PASTE_YOUR_EXISTING_ANON_KEY_HERE'; // anon key ONLY
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZzZ2h0a2dnZmZldmhzZXBmZ2dxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MzgzOTQsImV4cCI6MjExMTExNDM5NH0.EjgdAY0zDm_Y-AJaXuW7oHeZcWNJOPZHyhSsH9VF9Zs'; // anon key ONLY
 const DB_LIMIT_BYTES = 10 * 1024 ** 3; // your plan's database size: 10 GB
 
 const T = { profiles: { table: 'profiles', id: 'id', admin: 'is_admin' } };
